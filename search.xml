@@ -4054,7 +4054,7 @@ y = y_1 + t (y_2 - y_1)
 \]</span></p>
 <p>贝塞尔曲线的数学表达方式是通过多项式来定义的。在一维空间中， <span class="math inline">\(n\)</span> 次贝塞尔曲线的公式为：</p>
 <p><span class="math display">\[
-B(t) = P_0 + (P_1 - P_0)t = (1-t)P_0 + tP_1, t \in [0,1]
+B(t) = P_0 + (P_1 - P_0)t = (1 - t)P_0 + tP_1, t \in [0,1]
 \]</span></p>
 <p><span class="math display">\[
 B(t) = \sum_{i=0}^{n} \binom{n}{i}P_i(1 - t)^{n-i}t^i =
@@ -5709,14 +5709,12 @@ China.</em></strong></p>
 <hr>
 <p>那一天我二十一岁，在我一生的黄金时代。我有好多奢望。我想爱，想吃，还想在一瞬间变成天上半明半暗的云。后来我才知道，生活就是个缓慢受锤的过程，人一天天老下去，奢望也一天天消失，最后变得像挨了锤的牛一样。可是我过二十一岁生日时没有预见到这一点。我觉得自己会永远生猛下去，什么也锤不了我。——王小波《黄金时代》</p>
 <hr>
-<hr>
-<hr>
-<hr>
 ]]></content>
       <categories>
         <category>Life</category>
       </categories>
       <tags>
+        <tag>Life</tag>
         <tag>美好</tag>
         <tag>文艺</tag>
         <tag>句子</tag>
@@ -25749,34 +25747,40 @@ Solutions</a>. 😉😃💗</p>
     <title>Leetcode 997. 找到小镇的法官 图论，计算各节点的入度和出度</title>
     <url>//blog/leetcode-997-find-the-town-judge/</url>
     <content><![CDATA[<p><strong><em>By Long Luo</em></strong></p>
-<p><a href="https://leetcode.cn/problems/find-the-town-judge/">Leetcode
+<p><a href="https://leetcode.cn/problems/find-the-town-judge/">LeetCode
 997. 找到小镇的法官</a> 题解。</p>
 <h2 id="方法一图论">方法一：图论</h2>
 <p><strong>思路与算法：</strong></p>
 <ol type="1">
-<li>如果存在法官，那么所有人都会信任法官，在结合条件<span class="math inline">\(1\)</span>，可以得出信任法官的人数为<span class="math inline">\(n - 1\)</span>；</li>
-<li>如果不存在法官，那么也可能存在某些人被所有人信任，这个人的信任人数也为<span class="math inline">\(n -
-1\)</span>，但是他也会<strong>信任别人</strong>；</li>
-<li>可以以此作为区分other和judge的条件，假设每个人都有信任值，那么定义一个数组长度为<span class="math inline">\(n\)</span>，用来存放<span class="math inline">\(n\)</span>个人的信任值:</li>
+<li>如果存在法官，那么所有人都会信任法官，在结合条件 <span class="math inline">\(1\)</span> ，可以得出信任法官的人数为 <span class="math inline">\(n - 1\)</span> ；</li>
+<li>如果不存在法官，那么也可能存在某些人被所有人信任，这个人的信任人数也为
+<span class="math inline">\(n - 1\)</span>
+，但是他也会<strong>信任别人</strong>；</li>
+<li>可以以此作为区分 other 和 judge
+的条件，假设每个人都有信任值，那么定义一个数组长度为 <span class="math inline">\(n\)</span> ，用来存放 <span class="math inline">\(n\)</span> 个人的信任值:</li>
 </ol>
 <ul>
-<li>如果一个人信任了别人，那么这个人的信任值<span class="math inline">\(-1\)</span></li>
-<li>如果一个人被别人信任，那么这个人的信任值<span class="math inline">\(+1\)</span></li>
+<li>如果一个人信任了别人，那么这个人的信任值 <span class="math inline">\(-1\)</span></li>
+<li>如果一个人被别人信任，那么这个人的信任值 <span class="math inline">\(+1\)</span></li>
 </ul>
 <p>所以：</p>
 <ol type="1">
-<li>当一个人被所有人信任，并且他没有信任其它人时，这个人的信任值就是<span class="math inline">\(n - 1\)</span>，那么此人就是法官；</li>
-<li>当一个人被所有人信任，但是他也信任了其他人时，这个人的信任值<span class="math inline">\(&lt; n - 1\)</span>。</li>
+<li>当一个人被所有人信任，并且他没有信任其它人时，这个人的信任值就是
+<span class="math inline">\(n - 1\)</span> ，那么此人就是法官；</li>
+<li>当一个人被所有人信任，但是他也信任了其他人时，这个人的信任值 <span class="math inline">\(&lt; n - 1\)</span> 。</li>
 </ol>
-<p>其它情况下，每个人的信任值都会小于<span class="math inline">\(n -
-1\)</span>。</p>
-<figure class="highlight java"><table><tbody><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">findJudge</span><span class="params">(<span class="type">int</span> N, <span class="type">int</span>[][] trust)</span> {</span><br><span class="line">	<span class="keyword">if</span> (N &lt;= <span class="number">0</span>) {</span><br><span class="line">		<span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">	} <span class="keyword">else</span> <span class="keyword">if</span> (N == <span class="number">1</span>) {</span><br><span class="line">		<span class="keyword">return</span> <span class="number">1</span>;</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">	<span class="comment">// [0]: In  [1]: Out</span></span><br><span class="line">	<span class="type">int</span>[][] count = <span class="keyword">new</span> <span class="title class_">int</span>[N][<span class="number">2</span>];</span><br><span class="line">	<span class="keyword">for</span> (<span class="type">int</span>[] item : trust) {</span><br><span class="line">		count[item[<span class="number">0</span>] - <span class="number">1</span>][<span class="number">1</span>]++;</span><br><span class="line">		count[item[<span class="number">1</span>] - <span class="number">1</span>][<span class="number">0</span>]++;</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">	<span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; N; i++) {</span><br><span class="line">		<span class="keyword">if</span> (count[i][<span class="number">0</span>] == N - <span class="number">1</span> &amp;&amp; count[i][<span class="number">1</span>] == <span class="number">0</span>) {</span><br><span class="line">			<span class="keyword">return</span> i + <span class="number">1</span>;</span><br><span class="line">		}</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">	<span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>其它情况下，每个人的信任值都会小于 <span class="math inline">\(n -
+1\)</span> 。</p>
+<figure class="highlight java"><table><tbody><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">findJudge</span><span class="params">(<span class="type">int</span> N, <span class="type">int</span>[][] trust)</span> {</span><br><span class="line">    <span class="keyword">if</span> (N &lt;= <span class="number">0</span>) {</span><br><span class="line">        <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">    } <span class="keyword">else</span> <span class="keyword">if</span> (N == <span class="number">1</span>) {</span><br><span class="line">        <span class="keyword">return</span> <span class="number">1</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// [0]: In  [1]: Out</span></span><br><span class="line">    <span class="type">int</span>[][] <span class="variable">count</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">int</span>[N][<span class="number">2</span>];</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span>[] item : trust) {</span><br><span class="line">        count[item[<span class="number">0</span>] - <span class="number">1</span>][<span class="number">1</span>]++;</span><br><span class="line">        count[item[<span class="number">1</span>] - <span class="number">1</span>][<span class="number">0</span>]++;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; N; i++) {</span><br><span class="line">        <span class="keyword">if</span> (count[i][<span class="number">0</span>] == N - <span class="number">1</span> &amp;&amp; count[i][<span class="number">1</span>] == <span class="number">0</span>) {</span><br><span class="line">            <span class="keyword">return</span> i + <span class="number">1</span>;</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <span id="more"></span>
 <p>之后看来别人的题解才知道这道题其实考察的是<strong>图论</strong>的知识。</p>
 <p>本题需要用到有向图中节点的入度和出度的概念。在有向图中，一个节点的入度是指向该节点的边的数量；而一个节点的出度是从该节点出发的边的数量。</p>
-<p>题干描述了一个有向图。每个人是图的节点，<span class="math inline">\(\textit{trust}\)</span>的元素<span class="math inline">\(\textit{trust}[i]\)</span>是图的有向边，从<span class="math inline">\(\textit{trust}[i][0]\)</span>指向<span class="math inline">\(\textit{trust}[i][1]\)</span>。我们可以遍历 <span class="math inline">\(\textit{trust}\)</span>，统计每个节点的入度和出度，存储在<span class="math inline">\(\textit{inDegrees}\)</span>和<span class="math inline">\(\textit{outDegrees}\)</span> 中。</p>
-<p>根据题意，在法官存在的情况下，法官不相信任何人，每个人（除了法官外）都信任法官，且只有一名法官。因此法官这个节点的入度是<span class="math inline">\(n - 1\)</span>, 出度是<span class="math inline">\(0\)</span>。</p>
-<p>我们可以遍历每个节点的入度和出度，如果找到一个符合条件的节点，由于题目保证只有一个法官，我们可以直接返回结果；如果不存在符合条件的点，则返回<span class="math inline">\(-1\)</span>。</p>
+<p>题干描述了一个有向图。每个人是图的节点，<span class="math inline">\(\textit{trust}\)</span> 的元素 <span class="math inline">\(\textit{trust}[i]\)</span> 是图的有向边，从 <span class="math inline">\(\textit{trust}[i][0]\)</span> 指向 <span class="math inline">\(\textit{trust}[i][1]\)</span> 。我们可以遍历 <span class="math inline">\(\textit{trust}\)</span>
+，统计每个节点的入度和出度，存储在 <span class="math inline">\(\textit{inDegrees}\)</span> 和 <span class="math inline">\(\textit{outDegrees}\)</span> 中。</p>
+<p>根据题意，在法官存在的情况下，法官不相信任何人，每个人（除了法官外）都信任法官，且只有一名法官。因此法官这个节点的入度是
+<span class="math inline">\(n - 1\)</span> , 出度是 <span class="math inline">\(0\)</span> 。</p>
+<p>我们可以遍历每个节点的入度和出度，如果找到一个符合条件的节点，由于题目保证只有一个法官，我们可以直接返回结果；如果不存在符合条件的点，则返回
+<span class="math inline">\(-1\)</span> 。</p>
 <h3 id="复杂度分析">复杂度分析</h3>
 <ul>
 <li>时间复杂度：<span class="math inline">\(O(n+m)\)</span> ，其中 <span class="math inline">\(m\)</span> 是 <span class="math inline">\(\textit{trust}\)</span> 的长度。首先需要遍历 <span class="math inline">\(\textit{trust}\)</span> 计算出 <span class="math inline">\(\textit{inDegrees}\)</span> 和 <span class="math inline">\(\textit{outDegrees}\)</span> ，然后需要遍历 <span class="math inline">\(\textit{inDegrees}\)</span> 和 <span class="math inline">\(\textit{outDegrees}\)</span> 来确定法官。</li>
@@ -51097,6 +51101,8 @@ pV = nRT = NkT
 <p>从演化的角度来说，抹香鲸唯一的对策是从离开海面那一刻起彻底关闭肺泡。好在它可以通过血液和肌肉中额外储备的氧气获得足够的能量。抹香鲸体内的血红蛋白浓度是人类的2倍，肌红蛋白（肌肉中储存能量的蛋白质）浓度则是人类的10倍</p>
 <p>因此，每个气泡都会随着温度升高而增大，迫使面团向外膨胀。</p>
 <h3 id="风的瀑布和发泡奶油">风的瀑布和发泡奶油</h3>
+<p>南极高原</p>
+<p>焚风的来源</p>
 <h3 id="马德堡半球和大象的鼻子">马德堡半球和大象的鼻子</h3>
 <h3 id="古老的蒸汽机和用来送信的火箭">古老的蒸汽机和用来送信的火箭</h3>
 <h3 id="能量和天气">能量和天气</h3>
